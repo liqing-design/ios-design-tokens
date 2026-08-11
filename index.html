@@ -481,70 +481,6 @@
     padding: 4px 0;
   }
 
-  /* ── Left TOC ── */
-  .page-layout {
-    display: flex;
-    position: relative;
-  }
-  .page-main {
-    flex: 1;
-    min-width: 0;
-  }
-  .toc-sidebar {
-    position: sticky;
-    top: 60px;
-    width: 200px;
-    height: calc(100vh - 60px);
-    flex-shrink: 0;
-    padding: 32px 24px 32px 0;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-  .toc-sidebar::-webkit-scrollbar { display: none; }
-  .toc-title {
-    font: 600 11px/1 var(--font-cn);
-    color: var(--text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 16px;
-    padding-left: 20px;
-  }
-  .toc-list {
-    list-style: none;
-    border-right: 1px solid rgba(0,0,0,.08);
-  }
-  .toc-list li { position: relative; }
-  .toc-list a {
-    display: block;
-    font: 400 12px/1.4 var(--font-cn);
-    color: var(--text-tertiary);
-    text-decoration: none;
-    padding: 4px 20px 4px 0;
-    text-align: right;
-    transition: color .2s;
-  }
-  .toc-list a:hover { color: var(--text-primary); }
-  .toc-list a.active {
-    color: var(--brand-blue);
-    font-weight: 500;
-  }
-  .toc-list a.active::after {
-    content: "";
-    position: absolute;
-    right: -1px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--brand-blue);
-    border-radius: 1px;
-  }
-  .toc-list .toc-sub a {
-    font-size: 11px;
-    padding-right: 32px;
-    color: var(--text-tertiary);
-    opacity: .7;
-  }
-
   /* ── Footer ── */
   .footer {
     text-align: center;
@@ -554,10 +490,6 @@
   .footer p {
     font: 400 12px/1.4 var(--font-cn);
     color: var(--text-tertiary);
-  }
-
-  @media (max-width: 1068px) {
-    .toc-sidebar { display: none; }
   }
 
   /* ── Responsive ── */
@@ -617,33 +549,6 @@
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════ -->
-<!-- ── Layout with TOC ── -->
-<!-- ══════════════════════════════════════════ -->
-<div class="page-layout">
-
-<!-- ── Left TOC ── -->
-<aside class="toc-sidebar" id="tocSidebar">
-  <div class="toc-title">目录</div>
-  <ul class="toc-list">
-    <li><a href="#colors" class="active">色彩变量</a></li>
-    <li class="toc-sub"><a href="#colors">Accents 强调色板</a></li>
-    <li class="toc-sub"><a href="#colors">Grays 灰度色板</a></li>
-    <li class="toc-sub"><a href="#colors">Backgrounds 背景</a></li>
-    <li class="toc-sub"><a href="#colors">Fills 填充</a></li>
-    <li class="toc-sub"><a href="#colors">Labels 文字</a></li>
-    <li class="toc-sub"><a href="#colors">Separators / Overlays</a></li>
-    <li><a href="#typography">排版变量</a></li>
-    <li class="toc-sub"><a href="#typography">Dynamic Type</a></li>
-    <li class="toc-sub"><a href="#typography">Font Weight</a></li>
-    <li class="toc-sub"><a href="#typography">Leading</a></li>
-    <li><a href="#spacing">间距系统</a></li>
-    <li><a href="#radius">圆角</a></li>
-    <li><a href="#architecture">架构总览</a></li>
-  </ul>
-</aside>
-
-<div class="page-main">
 
 <!-- ── Color Tokens ── -->
 <div id="colors">
@@ -1238,57 +1143,11 @@
   </section>
 </div>
 
-</div><!-- /page-main -->
-
-</div><!-- /page-layout -->
 
 <!-- ── Footer ── -->
 <footer class="footer">
   <p>iOS Design Token 体系 · 基于苹果原生语义化 Token 范式 · 支持浅色 / 深色双模式</p>
 </footer>
 
-<script>
-(function() {
-  const tocLinks = document.querySelectorAll('.toc-list a');
-  const sections = [];
-
-  // Map each TOC link to its target section
-  tocLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    const section = document.querySelector(href);
-    if (section) {
-      sections.push({ el: section, link: link, href: href });
-    }
-  });
-
-  // Get unique section IDs
-  const uniqueSections = [];
-  const seen = new Set();
-  sections.forEach(s => {
-    if (!seen.has(s.href)) {
-      seen.add(s.href);
-      uniqueSections.push(s);
-    }
-  });
-
-  function updateActive() {
-    const scrollY = window.scrollY + 80;
-
-    let currentHref = uniqueSections[0]?.href;
-    for (const s of uniqueSections) {
-      if (s.el.offsetTop <= scrollY) {
-        currentHref = s.href;
-      }
-    }
-
-    tocLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === currentHref);
-    });
-  }
-
-  window.addEventListener('scroll', updateActive, { passive: true });
-  updateActive();
-})();
-</script>
 </body>
 </html>
