@@ -33,8 +33,8 @@
 
   body {
     font: 400 17px/1.471 var(--font-cn);
-    color: var(--text-inverse);
-    background: var(--dark-canvas);
+    color: var(--text-primary);
+    background: var(--canvas);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -73,16 +73,16 @@
 
   /* ── Ribbon ── */
   .ribbon {
-    background: var(--dark-surface);
+    background: var(--surface-soft);
     text-align: center;
     padding: 16px 20px;
   }
   .ribbon p {
     font: 400 14px/1.429 var(--font-cn);
-    color: var(--text-inverse);
+    color: var(--text-primary);
   }
   .ribbon a {
-    color: var(--link-blue-dark);
+    color: var(--link-blue-light);
     text-decoration: none;
   }
   .ribbon a:hover { text-decoration: underline; }
@@ -167,9 +167,9 @@
     max-width: 1024px;
     margin: 0 auto;
   }
-  .section--full { max-width: 100%; padding: 48px 0 56px; background: var(--dark-surface); }
+  .section--full { max-width: 100%; padding: 48px 0 56px; }
   .section--dark {
-    background: var(--dark-surface);
+    background: var(--dark-canvas);
     color: var(--text-inverse);
     max-width: 100%;
     padding: 48px 20px 56px;
@@ -179,13 +179,12 @@
     letter-spacing: 0em;
     text-align: center;
     margin-bottom: 6px;
-    color: var(--text-inverse);
   }
   .section-subtitle {
     font: 400 21px/1.19 var(--font-cn);
     letter-spacing: 0.011em;
     text-align: center;
-    color: var(--text-inverse-secondary);
+    color: var(--text-secondary);
     margin-bottom: 40px;
   }
   .section--dark .section-subtitle { color: var(--text-inverse-secondary); }
@@ -208,13 +207,13 @@
   .swatch {
     border-radius: 18px;
     overflow: hidden;
-    background: var(--dark-surface-tertiary);
-    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+    background: var(--canvas);
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
     transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
   }
   .swatch:hover {
     transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 12px 40px rgba(0,0,0,.4);
+    box-shadow: 0 12px 40px rgba(0,0,0,.12);
   }
   .swatch-color {
     width: 100%;
@@ -226,19 +225,27 @@
   }
   .swatch-name {
     font: 600 14px/1.286 var(--font-cn);
-    color: var(--text-inverse);
+    color: var(--text-primary);
   }
   .swatch-token {
     font: 400 11px/1.3 var(--font-mono);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
     margin-top: 2px;
     word-break: break-all;
   }
   .swatch-hex {
     font: 400 11px/1.3 var(--font-mono);
-    color: var(--text-inverse-secondary);
+    color: var(--text-secondary);
     margin-top: 2px;
   }
+
+  /* ── Dark Swatch (for light colors) ── */
+  .swatch--dark {
+    background: var(--dark-surface-tertiary);
+  }
+  .swatch--dark .swatch-name { color: var(--text-inverse); }
+  .swatch--dark .swatch-token { color: var(--text-inverse-secondary); }
+  .swatch--dark .swatch-hex { color: var(--text-inverse-secondary); }
 
   /* ── Background Demo ── */
   .bg-demo {
@@ -248,13 +255,13 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    border: 1px solid rgba(255,255,255,.1);
-    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+    border: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
     transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
   }
   .bg-demo:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(0,0,0,.4);
+    box-shadow: 0 12px 36px rgba(0,0,0,.1);
   }
   .bg-demo-name {
     font: 600 14px/1.286 var(--font-cn);
@@ -278,27 +285,27 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    border: 1px solid rgba(255,255,255,.1);
-    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+    border: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
     transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
   }
   .fill-demo:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(0,0,0,.4);
+    box-shadow: 0 12px 36px rgba(0,0,0,.1);
   }
 
   /* ── Label Demo ── */
   .label-demo {
     border-radius: 18px;
     padding: 24px;
-    background: var(--dark-surface-tertiary);
-    border: 1px solid rgba(255,255,255,.1);
-    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+    background: var(--canvas);
+    border: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
     transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
   }
   .label-demo:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(0,0,0,.4);
+    box-shadow: 0 12px 36px rgba(0,0,0,.1);
   }
   .label-demo-text {
     font: 600 28px/1.143 var(--font-cn-display);
@@ -306,18 +313,18 @@
   }
   .label-demo-token {
     font: 400 11px/1.3 var(--font-mono);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
   }
   .label-demo-desc {
     font: 400 13px/1.4 var(--font-cn);
-    color: var(--text-inverse-secondary);
+    color: var(--text-secondary);
     margin-top: 8px;
   }
 
   /* ── Typography Specimen ── */
   .type-specimen {
     padding: 24px 0;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid rgba(0,0,0,.08);
     display: grid;
     grid-template-columns: 200px 1fr 200px;
     gap: 20px;
@@ -329,21 +336,21 @@
     padding-right: 8px;
   }
   .type-specimen:last-child { border-bottom: none; }
-  .type-specimen:hover { background: rgba(0,113,227,.08); }
+  .type-specimen:hover { background: rgba(0,113,227,.04); }
   .type-meta {
     font: 400 13px/1.4 var(--font-mono);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
   }
   .type-meta strong {
     font: 600 13px/1.4 var(--font-cn);
-    color: var(--text-inverse);
+    color: var(--text-primary);
     display: block;
     margin-bottom: 4px;
   }
-  .type-sample { color: var(--text-inverse); }
+  .type-sample { color: var(--text-primary); }
   .type-token {
     font: 400 12px/1.3 var(--font-mono);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
     text-align: right;
   }
 
@@ -353,7 +360,7 @@
     align-items: center;
     gap: 16px;
     padding: 16px 0;
-    border-bottom: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(0,0,0,.06);
     transition: background .3s;
     border-radius: 8px;
     margin: 0 -8px;
@@ -361,7 +368,7 @@
     padding-right: 8px;
   }
   .size-row:last-child { border-bottom: none; }
-  .size-row:hover { background: rgba(0,113,227,.08); }
+  .size-row:hover { background: rgba(0,113,227,.04); }
   .size-bar {
     background: var(--brand-blue);
     border-radius: 4px;
@@ -370,21 +377,21 @@
     transition: width .3s, box-shadow .4s;
   }
   .size-row:hover .size-bar {
-    box-shadow: 0 4px 16px rgba(0,113,227,.3);
+    box-shadow: 0 4px 16px rgba(0,113,227,.2);
   }
   .size-label {
     font: 400 13px/1.4 var(--font-mono);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
     min-width: 140px;
   }
   .size-value {
     font: 600 13px/1.4 var(--font-mono);
-    color: var(--text-inverse);
+    color: var(--text-primary);
     min-width: 60px;
   }
   .size-desc {
     font: 400 13px/1.4 var(--font-cn);
-    color: var(--text-inverse-secondary);
+    color: var(--text-secondary);
   }
 
   /* ── Radius Demo ── */
@@ -399,22 +406,22 @@
   .radius-box {
     width: 80px;
     height: 80px;
-    background: var(--dark-surface-tertiary);
+    background: var(--surface-soft);
     border: 2px solid var(--brand-blue);
     margin: 0 auto 12px;
     transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
   }
   .radius-item:hover .radius-box {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0,113,227,.25);
+    box-shadow: 0 8px 24px rgba(0,113,227,.15);
   }
   .radius-label {
     font: 600 13px/1.4 var(--font-cn);
-    color: var(--text-inverse);
+    color: var(--text-primary);
   }
   .radius-token {
     font: 400 11px/1.3 var(--font-mono);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
     margin-top: 2px;
   }
 
@@ -426,64 +433,131 @@
     padding-left: 8px;
     padding-right: 8px;
   }
-  .sep-demo:hover { background: rgba(0,113,227,.08); }
+  .sep-demo:hover { background: rgba(0,113,227,.04); }
   .sep-line {
     height: 1px;
     margin: 8px 0;
   }
   .sep-info {
     font: 400 12px/1.4 var(--font-mono);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
     margin-top: 4px;
   }
 
   /* ── Architecture Diagram ── */
   .arch-diagram {
-    background: var(--dark-surface-tertiary);
+    background: var(--surface-soft);
     border-radius: 18px;
     padding: 40px;
     max-width: 700px;
     margin: 0 auto;
   }
   .arch-layer {
-    background: var(--dark-surface);
+    background: var(--canvas);
     border-radius: 12px;
     padding: 20px 24px;
     margin-bottom: 12px;
-    border: 1px solid rgba(255,255,255,.08);
+    border: 1px solid rgba(0,0,0,.06);
     transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
   }
   .arch-layer:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
   }
   .arch-layer:last-child { margin-bottom: 0; }
   .arch-layer-title {
     font: 600 14px/1.286 var(--font-cn);
-    color: var(--text-inverse);
+    color: var(--text-primary);
     margin-bottom: 6px;
   }
   .arch-layer-desc {
     font: 400 13px/1.4 var(--font-cn);
-    color: var(--text-inverse-secondary);
+    color: var(--text-secondary);
   }
   .arch-arrow {
     text-align: center;
     font: 400 18px/1 var(--font-cn);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
     padding: 4px 0;
   }
 
+  /* ── Left TOC ── */
+  .page-layout {
+    display: flex;
+    position: relative;
+  }
+  .page-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .toc-sidebar {
+    position: sticky;
+    top: 60px;
+    width: 200px;
+    height: calc(100vh - 60px);
+    flex-shrink: 0;
+    padding: 32px 24px 32px 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .toc-sidebar::-webkit-scrollbar { display: none; }
+  .toc-title {
+    font: 600 11px/1 var(--font-cn);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+    padding-left: 20px;
+  }
+  .toc-list {
+    list-style: none;
+    border-right: 1px solid rgba(0,0,0,.08);
+  }
+  .toc-list li { position: relative; }
+  .toc-list a {
+    display: block;
+    font: 400 12px/1.4 var(--font-cn);
+    color: var(--text-tertiary);
+    text-decoration: none;
+    padding: 4px 20px 4px 0;
+    text-align: right;
+    transition: color .2s;
+  }
+  .toc-list a:hover { color: var(--text-primary); }
+  .toc-list a.active {
+    color: var(--brand-blue);
+    font-weight: 500;
+  }
+  .toc-list a.active::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--brand-blue);
+    border-radius: 1px;
+  }
+  .toc-list .toc-sub a {
+    font-size: 11px;
+    padding-right: 32px;
+    color: var(--text-tertiary);
+    opacity: .7;
+  }
 
   /* ── Footer ── */
   .footer {
     text-align: center;
     padding: 40px 20px;
-    background: var(--dark-surface);
+    background: var(--surface-soft);
   }
   .footer p {
     font: 400 12px/1.4 var(--font-cn);
-    color: var(--text-inverse-secondary);
+    color: var(--text-tertiary);
+  }
+
+  @media (max-width: 1068px) {
+    .toc-sidebar { display: none; }
   }
 
   /* ── Responsive ── */
@@ -526,11 +600,11 @@
 
 <!-- ── Ribbon ── -->
 <div class="ribbon">
-  <p>基于苹果原生语义化 Token 范式，深色模式，遵循四大核心原则。</p>
+  <p>基于苹果原生语义化 Token 范式，适配浅色 / 深色双模式，遵循四大核心原则。</p>
 </div>
 
 <!-- ── Hero ── -->
-<section class="hero hero--dark">
+<section class="hero hero--light">
   <div class="hero-content">
     <p class="hero-eyebrow">Design System</p>
     <h1 class="hero-title">iOS Design Token</h1>
@@ -543,9 +617,140 @@
   </div>
 </section>
 
+<!-- ══════════════════════════════════════════ -->
+<!-- ── Layout with TOC ── -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page-layout">
+
+<!-- ── Left TOC ── -->
+<aside class="toc-sidebar" id="tocSidebar">
+  <div class="toc-title">目录</div>
+  <ul class="toc-list">
+    <li><a href="#colors" class="active">色彩变量</a></li>
+    <li class="toc-sub"><a href="#colors">Accents 强调色板</a></li>
+    <li class="toc-sub"><a href="#colors">Grays 灰度色板</a></li>
+    <li class="toc-sub"><a href="#colors">Backgrounds 背景</a></li>
+    <li class="toc-sub"><a href="#colors">Fills 填充</a></li>
+    <li class="toc-sub"><a href="#colors">Labels 文字</a></li>
+    <li class="toc-sub"><a href="#colors">Separators / Overlays</a></li>
+    <li><a href="#typography">排版变量</a></li>
+    <li class="toc-sub"><a href="#typography">Dynamic Type</a></li>
+    <li class="toc-sub"><a href="#typography">Font Weight</a></li>
+    <li class="toc-sub"><a href="#typography">Leading</a></li>
+    <li><a href="#spacing">间距系统</a></li>
+    <li><a href="#radius">圆角</a></li>
+    <li><a href="#architecture">架构总览</a></li>
+  </ul>
+</aside>
+
+<div class="page-main">
 
 <!-- ── Color Tokens ── -->
 <div id="colors">
+
+  <!-- Accents -->
+  <section class="section">
+    <h2 class="section-title">Accents 强调色板</h2>
+    <p class="section-subtitle">系统全部彩色的唯一来源，12 种标准色相</p>
+    <div class="token-grid token-grid--6">
+      <div class="swatch swatch--dark">
+        <div class="swatch-color" style="background: rgb(255, 59, 48)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Red 红</div>
+          <div class="swatch-token">accent/red</div>
+          <div class="swatch-hex">#FF3B30</div>
+        </div>
+      </div>
+      <div class="swatch swatch--dark">
+        <div class="swatch-color" style="background: rgb(255, 149, 0)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Orange 橙</div>
+          <div class="swatch-token">accent/orange</div>
+          <div class="swatch-hex">#FF9500</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: rgb(255, 204, 0)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Yellow 黄</div>
+          <div class="swatch-token">accent/yellow</div>
+          <div class="swatch-hex">#FFCC00</div>
+        </div>
+      </div>
+      <div class="swatch swatch--dark">
+        <div class="swatch-color" style="background: rgb(52, 199, 89)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Green 绿</div>
+          <div class="swatch-token">accent/green</div>
+          <div class="swatch-hex">#34C759</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: rgb(0, 199, 190)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Mint 薄荷</div>
+          <div class="swatch-token">accent/mint</div>
+          <div class="swatch-hex">#00C7BE</div>
+        </div>
+      </div>
+      <div class="swatch swatch--dark">
+        <div class="swatch-color" style="background: rgb(48, 176, 199)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Teal 湖青</div>
+          <div class="swatch-token">accent/teal</div>
+          <div class="swatch-hex">#30B0C7</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: rgb(50, 173, 230)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Cyan 浅青</div>
+          <div class="swatch-token">accent/cyan</div>
+          <div class="swatch-hex">#32ADE6</div>
+        </div>
+      </div>
+      <div class="swatch swatch--dark">
+        <div class="swatch-color" style="background: rgb(0, 122, 255)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Blue 蓝</div>
+          <div class="swatch-token">accent/blue</div>
+          <div class="swatch-hex">#007AFF</div>
+        </div>
+      </div>
+      <div class="swatch swatch--dark">
+        <div class="swatch-color" style="background: rgb(88, 86, 214)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Indigo 靛蓝</div>
+          <div class="swatch-token">accent/indigo</div>
+          <div class="swatch-hex">#5856D6</div>
+        </div>
+      </div>
+      <div class="swatch swatch--dark">
+        <div class="swatch-color" style="background: rgb(175, 82, 222)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Purple 紫</div>
+          <div class="swatch-token">accent/purple</div>
+          <div class="swatch-hex">#AF52DE</div>
+        </div>
+      </div>
+      <div class="swatch swatch--dark">
+        <div class="swatch-color" style="background: rgb(255, 45, 85)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Pink 粉</div>
+          <div class="swatch-token">accent/pink</div>
+          <div class="swatch-hex">#FF2D55</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: rgb(162, 132, 94)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Brown 棕</div>
+          <div class="swatch-token">accent/brown</div>
+          <div class="swatch-hex">#A2845E</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Grays -->
   <section class="section--dark">
@@ -602,32 +807,32 @@
     <h2 class="section-title">Backgrounds 页面背景</h2>
     <p class="section-subtitle">页面最外层画布级背景，普通层级 + Elevated 浮起层级</p>
     <div class="token-grid token-grid--3">
-      <div class="bg-demo" style="background:#000;color:#fff;min-height:140px;border-color:rgba(255,255,255,.15)">
+      <div class="bg-demo" style="background:#fff;color:#000;min-height:140px">
         <div class="bg-demo-name">Primary</div>
         <div class="bg-demo-token">background/primary</div>
         <div class="bg-demo-desc">L1 页面根背景</div>
       </div>
-      <div class="bg-demo" style="background:#1C1C1E;color:#fff;min-height:140px">
+      <div class="bg-demo" style="background:#F5F5F7;color:#000;min-height:140px">
         <div class="bg-demo-name">Secondary</div>
         <div class="bg-demo-token">background/secondary</div>
         <div class="bg-demo-desc">L2 大卡片底色</div>
       </div>
-      <div class="bg-demo" style="background:#2C2C2E;color:#fff;min-height:140px">
+      <div class="bg-demo" style="background:#E5E5EA;color:#000;min-height:140px">
         <div class="bg-demo-name">Tertiary</div>
         <div class="bg-demo-token">background/tertiary</div>
         <div class="bg-demo-desc">L3 次级弱容器</div>
       </div>
-      <div class="bg-demo" style="background:#1C1C1E;color:#fff;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.5)">
+      <div class="bg-demo" style="background:#fff;color:#000;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.12)">
         <div class="bg-demo-name">Primary Elevated</div>
         <div class="bg-demo-token">background/primary-elevated</div>
         <div class="bg-demo-desc">浮层 L1 弹窗根背景</div>
       </div>
-      <div class="bg-demo" style="background:#2C2C2E;color:#fff;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.5)">
+      <div class="bg-demo" style="background:#F5F5F7;color:#000;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.12)">
         <div class="bg-demo-name">Secondary Elevated</div>
         <div class="bg-demo-token">background/secondary-elevated</div>
         <div class="bg-demo-desc">浮层 L2 弹窗嵌套</div>
       </div>
-      <div class="bg-demo" style="background:#3A3A3C;color:#fff;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.5)">
+      <div class="bg-demo" style="background:#E5E5EA;color:#000;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.12)">
         <div class="bg-demo-name">Tertiary Elevated</div>
         <div class="bg-demo-token">background/tertiary-elevated</div>
         <div class="bg-demo-desc">浮层 L3 弹窗输入框</div>
@@ -640,17 +845,17 @@
     <h2 class="section-title">Backgrounds Grouped 嵌套容器</h2>
     <p class="section-subtitle">卡片里面再套卡片、列表嵌套，每次嵌套灰度加深一点</p>
     <div class="token-grid token-grid--3">
-      <div class="bg-demo" style="background:#1C1C1E;color:#fff;min-height:140px">
+      <div class="bg-demo" style="background:#F2F2F7;color:#000;min-height:140px">
         <div class="bg-demo-name">Primary</div>
         <div class="bg-demo-token">background-grouped/primary</div>
         <div class="bg-demo-desc">分组列表最外层</div>
       </div>
-      <div class="bg-demo" style="background:#2C2C2E;color:#fff;min-height:140px">
+      <div class="bg-demo" style="background:#fff;color:#000;min-height:140px">
         <div class="bg-demo-name">Secondary</div>
         <div class="bg-demo-token">background-grouped/secondary</div>
         <div class="bg-demo-desc">列表行底色</div>
       </div>
-      <div class="bg-demo" style="background:#1C1C1E;color:#fff;min-height:140px;border:2px dashed #48484A">
+      <div class="bg-demo" style="background:#F2F2F7;color:#000;min-height:140px;border:2px dashed #C7C7CC">
         <div class="bg-demo-name">Tertiary</div>
         <div class="bg-demo-token">background-grouped/tertiary</div>
         <div class="bg-demo-desc">行内嵌套小模块</div>
@@ -694,22 +899,22 @@
     <p class="section-subtitle">所有文字只靠透明度区分层级，深浅模式自动反转</p>
     <div class="token-grid token-grid--2">
       <div class="label-demo">
-        <div class="label-demo-text" style="color:rgb(245,245,247)">主文本标题</div>
+        <div class="label-demo-text" style="color:rgb(29,29,31)">主文本标题</div>
         <div class="label-demo-token">label/primary</div>
         <div class="label-demo-desc">标题、正文核心内容，透明度最高</div>
       </div>
       <div class="label-demo">
-        <div class="label-demo-text" style="color:rgb(134,134,139)">次级文本描述</div>
+        <div class="label-demo-text" style="color:rgb(110,110,115)">次级文本描述</div>
         <div class="label-demo-token">label/secondary</div>
         <div class="label-demo-desc">副标题、描述、简介</div>
       </div>
       <div class="label-demo">
-        <div class="label-demo-text" style="color:rgb(110,110,115)">三级辅助说明</div>
+        <div class="label-demo-text" style="color:rgb(134,134,139)">三级辅助说明</div>
         <div class="label-demo-token">label/tertiary</div>
         <div class="label-demo-desc">时间、热度、辅助说明</div>
       </div>
       <div class="label-demo">
-        <div class="label-demo-text" style="color:rgba(110,110,115,.6)">四级占位文字</div>
+        <div class="label-demo-text" style="color:rgba(134,134,139,.6)">四级占位文字</div>
         <div class="label-demo-token">label/quaternary</div>
         <div class="label-demo-desc">输入框占位、极弱提示</div>
       </div>
@@ -720,22 +925,22 @@
   <section class="section" style="padding-top:0">
     <div class="token-grid token-grid--2">
       <div>
-        <h3 style="font:600 22px/1.1 var(--font-cn-display);margin-bottom:20px;color:var(--text-inverse)">Separators 分割线</h3>
+        <h3 style="font:600 22px/1.1 var(--font-cn-display);margin-bottom:20px">Separators 分割线</h3>
         <div class="sep-demo">
-          <div class="sep-line" style="background:rgba(84,84,88,.65)"></div>
+          <div class="sep-line" style="background:rgba(60,60,67,.3)"></div>
           <div class="sep-info">separator/primary — 列表行分隔</div>
         </div>
         <div class="sep-demo">
-          <div class="sep-line" style="background:rgba(84,84,88,.35)"></div>
+          <div class="sep-line" style="background:rgba(60,60,67,.18)"></div>
           <div class="sep-info">separator/secondary — 次级细分隔</div>
         </div>
         <div class="sep-demo">
-          <div class="sep-line" style="background:rgba(84,84,88,.2)"></div>
+          <div class="sep-line" style="background:rgba(60,60,67,.12)"></div>
           <div class="sep-info">separator/tertiary — 极细装饰线</div>
         </div>
       </div>
       <div>
-        <h3 style="font:600 22px/1.1 var(--font-cn-display);margin-bottom:20px;color:var(--text-inverse)">Overlays 遮罩层</h3>
+        <h3 style="font:600 22px/1.1 var(--font-cn-display);margin-bottom:20px">Overlays 遮罩层</h3>
         <div class="bg-demo" style="background:rgba(0,0,0,.4);color:#fff;min-height:100px;backdrop-filter:blur(8px)">
           <div class="bg-demo-name">Primary</div>
           <div class="bg-demo-token">overlay/primary</div>
@@ -757,12 +962,12 @@
 <!-- ── Typography Tokens ── -->
 <!-- ══════════════════════════════════════════ -->
 <div id="typography">
-  <section class="section--full" style="background:var(--dark-surface);padding:48px 20px 56px">
+  <section class="section--full" style="background:var(--surface-soft);padding:48px 20px 56px">
     <div style="max-width:1024px;margin:0 auto">
       <h2 class="section-title">Dynamic Type 动态字体</h2>
       <p class="section-subtitle">字号越大、字重越重，透明度越高；杜绝层级错乱</p>
 
-      <div style="background:var(--dark-surface-tertiary);border-radius:18px;padding:24px 32px">
+      <div style="background:var(--canvas);border-radius:18px;padding:24px 32px">
         <div class="type-specimen">
           <div class="type-meta"><strong>Large Title</strong>34pt / Regular</div>
           <div class="type-sample" style="font:400 34px/1.2 var(--font-cn-display)">页面顶级大标题</div>
@@ -821,8 +1026,8 @@
       </div>
 
       <!-- Font Weight -->
-      <h3 style="font:600 28px/1.143 var(--font-cn-display);text-align:center;margin:48px 0 24px;color:var(--text-inverse)">Font Weight 字重</h3>
-      <div style="background:var(--dark-surface-tertiary);border-radius:18px;padding:24px 32px">
+      <h3 style="font:600 28px/1.143 var(--font-cn-display);text-align:center;margin:48px 0 24px">Font Weight 字重</h3>
+      <div style="background:var(--canvas);border-radius:18px;padding:24px 32px">
         <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
           <div class="type-meta"><strong>Ultralight</strong>100</div>
           <div class="type-sample" style="font:100 28px/1.4 var(--font-cn-display)">装饰性大字轻盈感</div>
@@ -871,20 +1076,20 @@
       </div>
 
       <!-- Leading -->
-      <h3 style="font:600 28px/1.143 var(--font-cn-display);text-align:center;margin:48px 0 24px;color:var(--text-inverse)">Leading 行高</h3>
+      <h3 style="font:600 28px/1.143 var(--font-cn-display);text-align:center;margin:48px 0 24px">Leading 行高</h3>
       <div class="token-grid token-grid--3" style="max-width:1024px;margin:0 auto;padding:0 20px">
-        <div class="bg-demo" style="background:var(--dark-surface-tertiary);min-height:160px;border:1px solid rgba(255,255,255,.1)">
-          <div style="font:400 16px/1.2 var(--font-cn);color:var(--text-inverse)">紧凑行高，适合标题和短文本展示，视觉更集中。</div>
+        <div class="bg-demo" style="background:var(--canvas);min-height:160px;border:1px solid rgba(0,0,0,.08)">
+          <div style="font:400 16px/1.2 var(--font-cn);color:var(--text-primary)">紧凑行高，适合标题和短文本展示，视觉更集中。</div>
           <div class="bg-demo-name" style="margin-top:16px">Tight</div>
           <div class="bg-demo-token">leading/tight</div>
         </div>
-        <div class="bg-demo" style="background:var(--dark-surface-tertiary);min-height:160px;border:1px solid rgba(255,255,255,.1)">
-          <div style="font:400 16px/1.5 var(--font-cn);color:var(--text-inverse)">标准行高，正文默认行高，阅读舒适度最佳。</div>
+        <div class="bg-demo" style="background:var(--canvas);min-height:160px;border:1px solid rgba(0,0,0,.08)">
+          <div style="font:400 16px/1.5 var(--font-cn);color:var(--text-primary)">标准行高，正文默认行高，阅读舒适度最佳。</div>
           <div class="bg-demo-name" style="margin-top:16px">Normal</div>
           <div class="bg-demo-token">leading/normal</div>
         </div>
-        <div class="bg-demo" style="background:var(--dark-surface-tertiary);min-height:160px;border:1px solid rgba(255,255,255,.1)">
-          <div style="font:400 16px/1.8 var(--font-cn);color:var(--text-inverse)">宽松行高，长文本阅读、描述段落使用，减少视觉压迫。</div>
+        <div class="bg-demo" style="background:var(--canvas);min-height:160px;border:1px solid rgba(0,0,0,.08)">
+          <div style="font:400 16px/1.8 var(--font-cn);color:var(--text-primary)">宽松行高，长文本阅读、描述段落使用，减少视觉压迫。</div>
           <div class="bg-demo-name" style="margin-top:16px">Loose</div>
           <div class="bg-demo-token">leading/loose</div>
         </div>
@@ -900,7 +1105,7 @@
   <section class="section">
     <h2 class="section-title">Spacing 间距系统</h2>
     <p class="section-subtitle">从极小到特大的 8 级标准间距</p>
-    <div style="background:var(--dark-surface-tertiary);border-radius:18px;padding:24px 32px">
+    <div style="background:var(--surface-soft);border-radius:18px;padding:24px 32px">
       <div class="size-row">
         <div class="size-value">2px</div>
         <div class="size-bar" style="width:2px"></div>
@@ -957,7 +1162,7 @@
 <!-- ── Radius Tokens ── -->
 <!-- ══════════════════════════════════════════ -->
 <div id="radius">
-  <section class="section--full" style="background:var(--dark-surface);padding:48px 20px 56px">
+  <section class="section--full" style="background:var(--surface-soft);padding:48px 20px 56px">
     <div style="max-width:1024px;margin:0 auto">
       <h2 class="section-title">Radius 圆角</h2>
       <p class="section-subtitle">从底部弹窗到胶囊按钮的 8 级圆角</p>
@@ -1033,11 +1238,57 @@
   </section>
 </div>
 
+</div><!-- /page-main -->
+
+</div><!-- /page-layout -->
 
 <!-- ── Footer ── -->
 <footer class="footer">
-  <p>iOS Design Token 体系 · 基于苹果原生语义化 Token 范式 · 深色模式</p>
+  <p>iOS Design Token 体系 · 基于苹果原生语义化 Token 范式 · 支持浅色 / 深色双模式</p>
 </footer>
 
+<script>
+(function() {
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const sections = [];
+
+  // Map each TOC link to its target section
+  tocLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    const section = document.querySelector(href);
+    if (section) {
+      sections.push({ el: section, link: link, href: href });
+    }
+  });
+
+  // Get unique section IDs
+  const uniqueSections = [];
+  const seen = new Set();
+  sections.forEach(s => {
+    if (!seen.has(s.href)) {
+      seen.add(s.href);
+      uniqueSections.push(s);
+    }
+  });
+
+  function updateActive() {
+    const scrollY = window.scrollY + 80;
+
+    let currentHref = uniqueSections[0]?.href;
+    for (const s of uniqueSections) {
+      if (s.el.offsetTop <= scrollY) {
+        currentHref = s.href;
+      }
+    }
+
+    tocLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === currentHref);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+})();
+</script>
 </body>
 </html>
