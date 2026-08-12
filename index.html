@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iOS Design Token 体系</title>
+<title>双端设计 AI 工程化专项</title>
 <style>
   :root {
     --brand-blue: rgb(0, 113, 227);
@@ -13,7 +13,6 @@
     --button-active: #006EDB;
     --canvas: rgb(255, 255, 255);
     --surface-soft: rgb(245, 245, 247);
-    --surface-secondary: rgb(250, 250, 252);
     --dark-canvas: rgb(0, 0, 0);
     --dark-surface: rgb(22, 22, 23);
     --dark-surface-tertiary: rgb(29, 29, 31);
@@ -25,7 +24,6 @@
     --font-cn: "SF Pro SC", "SF Pro Text", "PingFang SC", "Helvetica Neue", "Arial", sans-serif;
     --font-cn-display: "SF Pro SC", "SF Pro Display", "PingFang SC", "Helvetica Neue", "Arial", sans-serif;
     --font-nav: "SF Pro Text", "SF Pro Icons", "Helvetica Neue", "Arial", sans-serif;
-    --font-mono: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -93,13 +91,7 @@
     padding: 48px 0 56px;
     overflow: clip;
   }
-  .hero--light { background: var(--surface-soft); }
   .hero--dark { background: var(--dark-canvas); color: var(--text-inverse); }
-  .hero-content {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
   .hero-eyebrow {
     font: 500 14px/1.286 var(--font-cn);
     letter-spacing: 0.02em;
@@ -132,6 +124,11 @@
     justify-content: center;
     gap: 14px;
     margin-top: 12px;
+  }
+  .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
   }
 
   /* ── Buttons ── */
@@ -189,296 +186,130 @@
   }
   .section--dark .section-subtitle { color: var(--text-inverse-secondary); }
 
-  /* ── Token Grid ── */
-  .token-grid {
+  /* ── Tiles ── */
+  .tiles {
     display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  .tile {
+    text-align: center;
+    padding: 48px 20px 0;
+    overflow: clip;
+  }
+  .tile--light { background: var(--surface-soft); }
+  .tile--dark { background: var(--dark-canvas); color: var(--text-inverse); }
+  .tile-title {
+    font: 600 40px/1.1 var(--font-cn-display);
+    letter-spacing: 0em;
+    margin: 0;
+  }
+  .tile-subtitle {
+    font: 400 21px/1.19 var(--font-cn);
+    letter-spacing: 0.011em;
+    margin: 3px 0 0;
+    color: var(--text-secondary);
+  }
+  .tile--dark .tile-subtitle { color: var(--text-inverse-secondary); }
+  .tile-cta {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .tile-body {
+    font: 400 14px/1.429 var(--font-cn);
+    color: var(--text-secondary);
+    max-width: 400px;
+    margin: 12px auto 0;
+  }
+  .tile--dark .tile-body { color: var(--text-inverse-secondary); }
+
+  /* ── Stat Grid ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font: 600 48px/1.083 var(--font-cn-display);
+    letter-spacing: -0.002em;
+    color: var(--brand-blue);
+  }
+  .stat-label {
+    font: 400 14px/1.429 var(--font-cn);
+    color: var(--text-inverse-secondary);
+    margin-top: 4px;
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .timeline-item {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--dark-surface-tertiary);
+    border-radius: 18px;
+  }
+  .timeline-phase {
+    font: 600 13px/1 var(--font-cn);
+    color: var(--brand-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .timeline-title {
+    font: 600 22px/1.18 var(--font-cn-display);
+    color: var(--text-inverse);
+    margin-bottom: 8px;
+  }
+  .timeline-desc {
+    font: 400 14px/1.429 var(--font-cn);
+    color: var(--text-inverse-secondary);
+  }
+
+  /* ── Feature List ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     max-width: 1024px;
     margin: 0 auto;
     padding: 0 20px;
   }
-  .token-grid--2 { grid-template-columns: repeat(2, 1fr); }
-  .token-grid--3 { grid-template-columns: repeat(3, 1fr); }
-  .token-grid--4 { grid-template-columns: repeat(4, 1fr); }
-  .token-grid--6 { grid-template-columns: repeat(6, 1fr); }
-  .token-grid--12 { grid-template-columns: repeat(12, 1fr); }
-
-  /* ── Color Swatch ── */
-  .swatch {
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--canvas);
-    box-shadow: 0 1px 3px rgba(0,0,0,.06);
-    transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .swatch:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 12px 40px rgba(0,0,0,.12);
-  }
-  .swatch-color {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 18px 18px 0 0;
-  }
-  .swatch-info {
-    padding: 14px 16px;
-  }
-  .swatch-name {
-    font: 600 14px/1.286 var(--font-cn);
-    color: var(--text-primary);
-  }
-  .swatch-token {
-    font: 400 11px/1.3 var(--font-mono);
-    color: var(--text-tertiary);
-    margin-top: 2px;
-    word-break: break-all;
-  }
-  .swatch-hex {
-    font: 400 11px/1.3 var(--font-mono);
-    color: var(--text-secondary);
-    margin-top: 2px;
-  }
-
-  /* ── Dark Swatch (for light colors) ── */
-  .swatch--dark {
-    background: var(--dark-surface-tertiary);
-  }
-  .swatch--dark .swatch-name { color: var(--text-inverse); }
-  .swatch--dark .swatch-token { color: var(--text-inverse-secondary); }
-  .swatch--dark .swatch-hex { color: var(--text-inverse-secondary); }
-
-  /* ── Background Demo ── */
-  .bg-demo {
-    border-radius: 18px;
-    padding: 24px;
-    min-height: 120px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    border: 1px solid rgba(0,0,0,.08);
-    box-shadow: 0 1px 3px rgba(0,0,0,.04);
-    transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .bg-demo:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(0,0,0,.1);
-  }
-  .bg-demo-name {
-    font: 600 14px/1.286 var(--font-cn);
-  }
-  .bg-demo-token {
-    font: 400 11px/1.3 var(--font-mono);
-    opacity: .6;
-    margin-top: 2px;
-  }
-  .bg-demo-desc {
-    font: 400 12px/1.4 var(--font-cn);
-    opacity: .5;
-    margin-top: 4px;
-  }
-
-  /* ── Fill Demo ── */
-  .fill-demo {
-    border-radius: 18px;
-    padding: 20px;
-    min-height: 100px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    border: 1px solid rgba(0,0,0,.08);
-    box-shadow: 0 1px 3px rgba(0,0,0,.04);
-    transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .fill-demo:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(0,0,0,.1);
-  }
-
-  /* ── Label Demo ── */
-  .label-demo {
-    border-radius: 18px;
-    padding: 24px;
-    background: var(--canvas);
-    border: 1px solid rgba(0,0,0,.08);
-    box-shadow: 0 1px 3px rgba(0,0,0,.04);
-    transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .label-demo:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(0,0,0,.1);
-  }
-  .label-demo-text {
-    font: 600 28px/1.143 var(--font-cn-display);
-    margin-bottom: 4px;
-  }
-  .label-demo-token {
-    font: 400 11px/1.3 var(--font-mono);
-    color: var(--text-tertiary);
-  }
-  .label-demo-desc {
-    font: 400 13px/1.4 var(--font-cn);
-    color: var(--text-secondary);
-    margin-top: 8px;
-  }
-
-  /* ── Typography Specimen ── */
-  .type-specimen {
-    padding: 24px 0;
-    border-bottom: 1px solid rgba(0,0,0,.08);
-    display: grid;
-    grid-template-columns: 200px 1fr 200px;
-    gap: 20px;
-    align-items: baseline;
-    transition: background .3s;
-    border-radius: 8px;
-    margin: 0 -8px;
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-  .type-specimen:last-child { border-bottom: none; }
-  .type-specimen:hover { background: rgba(0,113,227,.04); }
-  .type-meta {
-    font: 400 13px/1.4 var(--font-mono);
-    color: var(--text-tertiary);
-  }
-  .type-meta strong {
-    font: 600 13px/1.4 var(--font-cn);
-    color: var(--text-primary);
-    display: block;
-    margin-bottom: 4px;
-  }
-  .type-sample { color: var(--text-primary); }
-  .type-token {
-    font: 400 12px/1.3 var(--font-mono);
-    color: var(--text-tertiary);
-    text-align: right;
-  }
-
-  /* ── Size Demo ── */
-  .size-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 0;
-    border-bottom: 1px solid rgba(0,0,0,.06);
-    transition: background .3s;
-    border-radius: 8px;
-    margin: 0 -8px;
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-  .size-row:last-child { border-bottom: none; }
-  .size-row:hover { background: rgba(0,113,227,.04); }
-  .size-bar {
-    background: var(--brand-blue);
-    border-radius: 4px;
-    height: 32px;
-    min-width: 2px;
-    transition: width .3s, box-shadow .4s;
-  }
-  .size-row:hover .size-bar {
-    box-shadow: 0 4px 16px rgba(0,113,227,.2);
-  }
-  .size-label {
-    font: 400 13px/1.4 var(--font-mono);
-    color: var(--text-tertiary);
-    min-width: 140px;
-  }
-  .size-value {
-    font: 600 13px/1.4 var(--font-mono);
-    color: var(--text-primary);
-    min-width: 60px;
-  }
-  .size-desc {
-    font: 400 13px/1.4 var(--font-cn);
-    color: var(--text-secondary);
-  }
-
-  /* ── Radius Demo ── */
-  .radius-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-  .radius-item {
-    text-align: center;
-  }
-  .radius-box {
-    width: 80px;
-    height: 80px;
-    background: var(--surface-soft);
-    border: 2px solid var(--brand-blue);
-    margin: 0 auto 12px;
-    transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .radius-item:hover .radius-box {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0,113,227,.15);
-  }
-  .radius-label {
-    font: 600 13px/1.4 var(--font-cn);
-    color: var(--text-primary);
-  }
-  .radius-token {
-    font: 400 11px/1.3 var(--font-mono);
-    color: var(--text-tertiary);
-    margin-top: 2px;
-  }
-
-  /* ── Separator Demo ── */
-  .sep-demo {
-    padding: 16px 0;
-    transition: background .3s;
-    border-radius: 8px;
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-  .sep-demo:hover { background: rgba(0,113,227,.04); }
-  .sep-line {
-    height: 1px;
-    margin: 8px 0;
-  }
-  .sep-info {
-    font: 400 12px/1.4 var(--font-mono);
-    color: var(--text-tertiary);
-    margin-top: 4px;
-  }
-
-  /* ── Architecture Diagram ── */
-  .arch-diagram {
+  .feature-card {
+    padding: 32px;
     background: var(--surface-soft);
     border-radius: 18px;
-    padding: 40px;
-    max-width: 700px;
-    margin: 0 auto;
+    transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
   }
-  .arch-layer {
-    background: var(--canvas);
-    border-radius: 12px;
-    padding: 20px 24px;
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0,0,0,.08);
+  }
+  .feature-icon {
+    font: 600 28px/1 var(--font-cn-display);
     margin-bottom: 12px;
-    border: 1px solid rgba(0,0,0,.06);
-    transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s cubic-bezier(.25,.46,.45,.94);
   }
-  .arch-layer:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0,0,0,.08);
-  }
-  .arch-layer:last-child { margin-bottom: 0; }
-  .arch-layer-title {
-    font: 600 14px/1.286 var(--font-cn);
+  .feature-title {
+    font: 600 22px/1.18 var(--font-cn-display);
     color: var(--text-primary);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
-  .arch-layer-desc {
-    font: 400 13px/1.4 var(--font-cn);
+  .feature-desc {
+    font: 400 14px/1.429 var(--font-cn);
     color: var(--text-secondary);
-  }
-  .arch-arrow {
-    text-align: center;
-    font: 400 18px/1 var(--font-cn);
-    color: var(--text-tertiary);
-    padding: 4px 0;
   }
 
   /* ── Footer ── */
@@ -494,22 +325,17 @@
 
   /* ── Responsive ── */
   @media (max-width: 1068px) {
-    .token-grid--6 { grid-template-columns: repeat(4, 1fr); }
-    .token-grid--12 { grid-template-columns: repeat(6, 1fr); }
-    .type-specimen { grid-template-columns: 160px 1fr 160px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .timeline { grid-template-columns: 1fr; max-width: 400px; }
   }
   @media (max-width: 734px) {
     .hero-title { font-size: 40px; }
     .hero-subtitle { font-size: 21px; }
     .section-title { font-size: 32px; }
-    .token-grid--2 { grid-template-columns: 1fr; }
-    .token-grid--3 { grid-template-columns: repeat(2, 1fr); }
-    .token-grid--4 { grid-template-columns: repeat(2, 1fr); }
-    .token-grid--6 { grid-template-columns: repeat(3, 1fr); }
-    .token-grid--12 { grid-template-columns: repeat(4, 1fr); }
-    .radius-grid { grid-template-columns: repeat(2, 1fr); }
-    .type-specimen { grid-template-columns: 1fr; gap: 8px; }
-    .type-token { text-align: left; }
+    .tiles { grid-template-columns: 1fr; }
+    .tile-title { font-size: 32px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
     .nav-links { display: none; }
   }
 </style>
@@ -519,634 +345,161 @@
 <!-- ── Navigation ── -->
 <nav class="global-nav">
   <div class="nav-content">
-    <a href="#" class="nav-logo">iOS Design Token</a>
+    <a href="#" class="nav-logo">AI Engineering</a>
     <div class="nav-links">
-      <a href="#colors">色彩</a>
-      <a href="#typography">排版</a>
-      <a href="#spacing">间距</a>
-      <a href="#radius">圆角</a>
-      <a href="#architecture">架构</a>
+      <a href="#overview">概览</a>
+      <a href="#goals">目标</a>
+      <a href="#phases">阶段</a>
+      <a href="#features">能力</a>
     </div>
   </div>
 </nav>
 
 <!-- ── Ribbon ── -->
 <div class="ribbon">
-  <p>基于苹果原生语义化 Token 范式，适配浅色 / 深色双模式，遵循四大核心原则。</p>
+  <p>Q3 组件可视化平台已启动 · Q4 H5 预览平台即将落地 <a href="#phases">查看里程碑 &gt;</a></p>
 </div>
 
 <!-- ── Hero ── -->
-<section class="hero hero--light">
+<section class="hero hero--dark">
   <div class="hero-content">
-    <p class="hero-eyebrow">Design System</p>
-    <h1 class="hero-title">iOS Design Token</h1>
-    <p class="hero-subtitle">按视觉层级划分，不按颜色色相划分。</p>
-    <p class="hero-desc">所有元素严格四层级权重体系 Primary / Secondary / Tertiary / Quaternary，透明叠加优先，页面元素与控件元素强制隔离。</p>
+    <p class="hero-eyebrow">Design × AI</p>
+    <h1 class="hero-title">双端设计 AI 工程化</h1>
+    <p class="hero-subtitle">从"看图理解"到"按资产生成"。</p>
+    <p class="hero-desc">通过设计资产标准化、组件化、平台化，让 AI 基于规范生成高质量产物，实现产设研可视化共用，系统性提升端到端效率。</p>
     <div class="hero-cta">
-      <a href="#colors" class="btn btn--primary btn--lg">浏览 Token</a>
-      <a href="#architecture" class="btn btn--secondary btn--lg">查看架构</a>
+      <a href="#phases" class="btn btn--primary btn--lg">查看路线图</a>
+      <a href="#features" class="btn btn--secondary btn--lg">了解能力</a>
     </div>
   </div>
 </section>
 
-
-<!-- ── Color Tokens ── -->
-<div id="colors">
-
-  <!-- Accents -->
-  <section class="section">
-    <h2 class="section-title">Accents 强调色板</h2>
-    <p class="section-subtitle">系统全部彩色的唯一来源，12 种标准色相</p>
-    <div class="token-grid token-grid--6">
-      <div class="swatch swatch--dark">
-        <div class="swatch-color" style="background: rgb(255, 59, 48)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Red 红</div>
-          <div class="swatch-token">accent/red</div>
-          <div class="swatch-hex">#FF3B30</div>
-        </div>
-      </div>
-      <div class="swatch swatch--dark">
-        <div class="swatch-color" style="background: rgb(255, 149, 0)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Orange 橙</div>
-          <div class="swatch-token">accent/orange</div>
-          <div class="swatch-hex">#FF9500</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-color" style="background: rgb(255, 204, 0)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Yellow 黄</div>
-          <div class="swatch-token">accent/yellow</div>
-          <div class="swatch-hex">#FFCC00</div>
-        </div>
-      </div>
-      <div class="swatch swatch--dark">
-        <div class="swatch-color" style="background: rgb(52, 199, 89)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Green 绿</div>
-          <div class="swatch-token">accent/green</div>
-          <div class="swatch-hex">#34C759</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-color" style="background: rgb(0, 199, 190)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Mint 薄荷</div>
-          <div class="swatch-token">accent/mint</div>
-          <div class="swatch-hex">#00C7BE</div>
-        </div>
-      </div>
-      <div class="swatch swatch--dark">
-        <div class="swatch-color" style="background: rgb(48, 176, 199)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Teal 湖青</div>
-          <div class="swatch-token">accent/teal</div>
-          <div class="swatch-hex">#30B0C7</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-color" style="background: rgb(50, 173, 230)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Cyan 浅青</div>
-          <div class="swatch-token">accent/cyan</div>
-          <div class="swatch-hex">#32ADE6</div>
-        </div>
-      </div>
-      <div class="swatch swatch--dark">
-        <div class="swatch-color" style="background: rgb(0, 122, 255)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Blue 蓝</div>
-          <div class="swatch-token">accent/blue</div>
-          <div class="swatch-hex">#007AFF</div>
-        </div>
-      </div>
-      <div class="swatch swatch--dark">
-        <div class="swatch-color" style="background: rgb(88, 86, 214)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Indigo 靛蓝</div>
-          <div class="swatch-token">accent/indigo</div>
-          <div class="swatch-hex">#5856D6</div>
-        </div>
-      </div>
-      <div class="swatch swatch--dark">
-        <div class="swatch-color" style="background: rgb(175, 82, 222)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Purple 紫</div>
-          <div class="swatch-token">accent/purple</div>
-          <div class="swatch-hex">#AF52DE</div>
-        </div>
-      </div>
-      <div class="swatch swatch--dark">
-        <div class="swatch-color" style="background: rgb(255, 45, 85)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Pink 粉</div>
-          <div class="swatch-token">accent/pink</div>
-          <div class="swatch-hex">#FF2D55</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-color" style="background: rgb(162, 132, 94)"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Brown 棕</div>
-          <div class="swatch-token">accent/brown</div>
-          <div class="swatch-hex">#A2845E</div>
-        </div>
-      </div>
+<!-- ── Stats ── -->
+<section class="section--dark" id="overview">
+  <h2 class="section-title" style="color:var(--text-inverse)">核心指标</h2>
+  <p class="section-subtitle" style="color:var(--text-inverse-secondary)">AI 工程化体系带来的量化提升</p>
+  <div class="stat-grid">
+    <div class="stat-item">
+      <div class="stat-number">60%</div>
+      <div class="stat-label">设计周期缩短</div>
     </div>
-  </section>
-
-  <!-- Grays -->
-  <section class="section--dark">
-    <div style="max-width:1024px;margin:0 auto;padding:0 20px">
-      <h2 class="section-title" style="color:var(--text-inverse)">Grays 灰度色板</h2>
-      <p class="section-subtitle" style="color:var(--text-inverse-secondary)">固定不透明灰度，边框、图标、固定底色的兜底色板</p>
-      <div class="token-grid token-grid--4" style="max-width:100%;padding:0">
-        <div class="bg-demo" style="background:#000;color:#fff;border-color:rgba(255,255,255,.1)">
-          <div class="bg-demo-name">纯黑</div>
-          <div class="bg-demo-token">gray/black</div>
-          <div class="bg-demo-desc">#000000</div>
-        </div>
-        <div class="bg-demo" style="background:#8E8E93;color:#fff">
-          <div class="bg-demo-name">基础灰</div>
-          <div class="bg-demo-token">gray/gray</div>
-          <div class="bg-demo-desc">#8E8E93</div>
-        </div>
-        <div class="bg-demo" style="background:#AEAEB2;color:#fff">
-          <div class="bg-demo-name">二级灰</div>
-          <div class="bg-demo-token">gray/gray2</div>
-          <div class="bg-demo-desc">#AEAEB2</div>
-        </div>
-        <div class="bg-demo" style="background:#C7C7CC;color:#000">
-          <div class="bg-demo-name">三级灰</div>
-          <div class="bg-demo-token">gray/gray3</div>
-          <div class="bg-demo-desc">#C7C7CC</div>
-        </div>
-        <div class="bg-demo" style="background:#D1D1D6;color:#000">
-          <div class="bg-demo-name">四级灰</div>
-          <div class="bg-demo-token">gray/gray4</div>
-          <div class="bg-demo-desc">#D1D1D6</div>
-        </div>
-        <div class="bg-demo" style="background:#E5E5EA;color:#000">
-          <div class="bg-demo-name">五级灰</div>
-          <div class="bg-demo-token">gray/gray5</div>
-          <div class="bg-demo-desc">#E5E5EA</div>
-        </div>
-        <div class="bg-demo" style="background:#F2F2F7;color:#000">
-          <div class="bg-demo-name">六级灰</div>
-          <div class="bg-demo-token">gray/gray6</div>
-          <div class="bg-demo-desc">#F2F2F7</div>
-        </div>
-        <div class="bg-demo" style="background:#fff;color:#000;border-color:rgba(0,0,0,.1)">
-          <div class="bg-demo-name">纯白</div>
-          <div class="bg-demo-token">gray/white</div>
-          <div class="bg-demo-desc">#FFFFFF</div>
-        </div>
-      </div>
+    <div class="stat-item">
+      <div class="stat-number">70%</div>
+      <div class="stat-label">高保真 HTML 覆盖</div>
     </div>
-  </section>
-
-  <!-- Backgrounds -->
-  <section class="section">
-    <h2 class="section-title">Backgrounds 页面背景</h2>
-    <p class="section-subtitle">页面最外层画布级背景，普通层级 + Elevated 浮起层级</p>
-    <div class="token-grid token-grid--3">
-      <div class="bg-demo" style="background:#fff;color:#000;min-height:140px">
-        <div class="bg-demo-name">Primary</div>
-        <div class="bg-demo-token">background/primary</div>
-        <div class="bg-demo-desc">L1 页面根背景</div>
-      </div>
-      <div class="bg-demo" style="background:#F5F5F7;color:#000;min-height:140px">
-        <div class="bg-demo-name">Secondary</div>
-        <div class="bg-demo-token">background/secondary</div>
-        <div class="bg-demo-desc">L2 大卡片底色</div>
-      </div>
-      <div class="bg-demo" style="background:#E5E5EA;color:#000;min-height:140px">
-        <div class="bg-demo-name">Tertiary</div>
-        <div class="bg-demo-token">background/tertiary</div>
-        <div class="bg-demo-desc">L3 次级弱容器</div>
-      </div>
-      <div class="bg-demo" style="background:#fff;color:#000;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.12)">
-        <div class="bg-demo-name">Primary Elevated</div>
-        <div class="bg-demo-token">background/primary-elevated</div>
-        <div class="bg-demo-desc">浮层 L1 弹窗根背景</div>
-      </div>
-      <div class="bg-demo" style="background:#F5F5F7;color:#000;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.12)">
-        <div class="bg-demo-name">Secondary Elevated</div>
-        <div class="bg-demo-token">background/secondary-elevated</div>
-        <div class="bg-demo-desc">浮层 L2 弹窗嵌套</div>
-      </div>
-      <div class="bg-demo" style="background:#E5E5EA;color:#000;min-height:140px;box-shadow:0 4px 24px rgba(0,0,0,.12)">
-        <div class="bg-demo-name">Tertiary Elevated</div>
-        <div class="bg-demo-token">background/tertiary-elevated</div>
-        <div class="bg-demo-desc">浮层 L3 弹窗输入框</div>
-      </div>
+    <div class="stat-item">
+      <div class="stat-number">50%</div>
+      <div class="stat-label">对齐轮次减少</div>
     </div>
-  </section>
-
-  <!-- Backgrounds Grouped -->
-  <section class="section" style="padding-top:0">
-    <h2 class="section-title">Backgrounds Grouped 嵌套容器</h2>
-    <p class="section-subtitle">卡片里面再套卡片、列表嵌套，每次嵌套灰度加深一点</p>
-    <div class="token-grid token-grid--3">
-      <div class="bg-demo" style="background:#F2F2F7;color:#000;min-height:140px">
-        <div class="bg-demo-name">Primary</div>
-        <div class="bg-demo-token">background-grouped/primary</div>
-        <div class="bg-demo-desc">分组列表最外层</div>
-      </div>
-      <div class="bg-demo" style="background:#fff;color:#000;min-height:140px">
-        <div class="bg-demo-name">Secondary</div>
-        <div class="bg-demo-token">background-grouped/secondary</div>
-        <div class="bg-demo-desc">列表行底色</div>
-      </div>
-      <div class="bg-demo" style="background:#F2F2F7;color:#000;min-height:140px;border:2px dashed #C7C7CC">
-        <div class="bg-demo-name">Tertiary</div>
-        <div class="bg-demo-token">background-grouped/tertiary</div>
-        <div class="bg-demo-desc">行内嵌套小模块</div>
-      </div>
+    <div class="stat-item">
+      <div class="stat-number">80%</div>
+      <div class="stat-label">走查周期缩短</div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Fills -->
-  <section class="section--dark">
-    <div style="max-width:1024px;margin:0 auto;padding:0 20px">
-      <h2 class="section-title" style="color:var(--text-inverse)">Fills 中性填充</h2>
-      <p class="section-subtitle" style="color:var(--text-inverse-secondary)">控件、输入框、滑块、轨道，全部半透明灰度</p>
-      <div class="token-grid token-grid--4" style="max-width:100%;padding:0">
-        <div class="fill-demo" style="background:rgba(120,120,128,.2);color:#fff">
-          <div class="bg-demo-name">Primary</div>
-          <div class="bg-demo-token">fill/primary</div>
-          <div class="bg-demo-desc">搜索框、输入框</div>
-        </div>
-        <div class="fill-demo" style="background:rgba(120,120,128,.16);color:#fff">
-          <div class="bg-demo-name">Secondary</div>
-          <div class="bg-demo-token">fill/secondary</div>
-          <div class="bg-demo-desc">按钮底色、标签</div>
-        </div>
-        <div class="fill-demo" style="background:rgba(120,120,128,.12);color:#fff">
-          <div class="bg-demo-name">Tertiary</div>
-          <div class="bg-demo-token">fill/tertiary</div>
-          <div class="bg-demo-desc">滑块轨道</div>
-        </div>
-        <div class="fill-demo" style="background:rgba(120,120,128,.08);color:#fff">
-          <div class="bg-demo-name">Quaternary</div>
-          <div class="bg-demo-token">fill/quaternary</div>
-          <div class="bg-demo-desc">极弱背景装饰</div>
-        </div>
-      </div>
+<!-- ── Goals ── -->
+<section class="tiles" id="goals">
+  <div class="tile tile--light">
+    <h2 class="tile-title">标准化</h2>
+    <p class="tile-subtitle">建立统一资产底座。</p>
+    <p class="tile-body">将设计组件、Token、Spec 结构化沉淀，让 AI 从"看图理解"升级为"按规范生成"，消除还原偏差。</p>
+    <div class="tile-cta">
+      <a href="#features" class="btn btn--primary btn--sm">了解更多</a>
     </div>
-  </section>
-
-  <!-- Labels -->
-  <section class="section">
-    <h2 class="section-title">Labels 文字层级</h2>
-    <p class="section-subtitle">所有文字只靠透明度区分层级，深浅模式自动反转</p>
-    <div class="token-grid token-grid--2">
-      <div class="label-demo">
-        <div class="label-demo-text" style="color:rgb(29,29,31)">主文本标题</div>
-        <div class="label-demo-token">label/primary</div>
-        <div class="label-demo-desc">标题、正文核心内容，透明度最高</div>
-      </div>
-      <div class="label-demo">
-        <div class="label-demo-text" style="color:rgb(110,110,115)">次级文本描述</div>
-        <div class="label-demo-token">label/secondary</div>
-        <div class="label-demo-desc">副标题、描述、简介</div>
-      </div>
-      <div class="label-demo">
-        <div class="label-demo-text" style="color:rgb(134,134,139)">三级辅助说明</div>
-        <div class="label-demo-token">label/tertiary</div>
-        <div class="label-demo-desc">时间、热度、辅助说明</div>
-      </div>
-      <div class="label-demo">
-        <div class="label-demo-text" style="color:rgba(134,134,139,.6)">四级占位文字</div>
-        <div class="label-demo-token">label/quaternary</div>
-        <div class="label-demo-desc">输入框占位、极弱提示</div>
-      </div>
+  </div>
+  <div class="tile tile--dark">
+    <h2 class="tile-title">自动化</h2>
+    <p class="tile-subtitle">AI 生成，多端输出。</p>
+    <p class="tile-body">基于组件资产自动生成 HTML / JSON / XML / Kotlin Compose 等多端代码产物，打通设计到研发的最后一公里。</p>
+    <div class="tile-cta">
+      <a href="#phases" class="btn btn--primary btn--sm">查看路线</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Separators & Overlays -->
-  <section class="section" style="padding-top:0">
-    <div class="token-grid token-grid--2">
-      <div>
-        <h3 style="font:600 22px/1.1 var(--font-cn-display);margin-bottom:20px">Separators 分割线</h3>
-        <div class="sep-demo">
-          <div class="sep-line" style="background:rgba(60,60,67,.3)"></div>
-          <div class="sep-info">separator/primary — 列表行分隔</div>
-        </div>
-        <div class="sep-demo">
-          <div class="sep-line" style="background:rgba(60,60,67,.18)"></div>
-          <div class="sep-info">separator/secondary — 次级细分隔</div>
-        </div>
-        <div class="sep-demo">
-          <div class="sep-line" style="background:rgba(60,60,67,.12)"></div>
-          <div class="sep-info">separator/tertiary — 极细装饰线</div>
-        </div>
-      </div>
-      <div>
-        <h3 style="font:600 22px/1.1 var(--font-cn-display);margin-bottom:20px">Overlays 遮罩层</h3>
-        <div class="bg-demo" style="background:rgba(0,0,0,.4);color:#fff;min-height:100px;backdrop-filter:blur(8px)">
-          <div class="bg-demo-name">Primary</div>
-          <div class="bg-demo-token">overlay/primary</div>
-          <div class="bg-demo-desc">弹窗、抽屉蒙版</div>
-        </div>
-        <div style="height:12px"></div>
-        <div class="bg-demo" style="background:rgba(0,0,0,.2);color:#fff;min-height:80px">
-          <div class="bg-demo-name">Secondary</div>
-          <div class="bg-demo-token">overlay/secondary</div>
-          <div class="bg-demo-desc">Toast 背景蒙版</div>
-        </div>
-      </div>
+<!-- ── Phases ── -->
+<section class="section--dark" id="phases">
+  <h2 class="section-title" style="color:var(--text-inverse)">落地路线</h2>
+  <p class="section-subtitle" style="color:var(--text-inverse-secondary)">三阶段推进，逐步实现 AI Native 全流程</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-phase">Phase 1 · 已完成</div>
+      <div class="timeline-title">需求理解</div>
+      <div class="timeline-desc">PRD 前置评审，借助 Agent 提前识别边界条件与潜在问题，聚焦核心诉求，减少后期返工。</div>
     </div>
-  </section>
-
-</div>
-
-<!-- ══════════════════════════════════════════ -->
-<!-- ── Typography Tokens ── -->
-<!-- ══════════════════════════════════════════ -->
-<div id="typography">
-  <section class="section--full" style="background:var(--surface-soft);padding:48px 20px 56px">
-    <div style="max-width:1024px;margin:0 auto">
-      <h2 class="section-title">Dynamic Type 动态字体</h2>
-      <p class="section-subtitle">字号越大、字重越重，透明度越高；杜绝层级错乱</p>
-
-      <div style="background:var(--canvas);border-radius:18px;padding:24px 32px">
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Large Title</strong>34pt / Regular</div>
-          <div class="type-sample" style="font:400 34px/1.2 var(--font-cn-display)">页面顶级大标题</div>
-          <div class="type-token">large-title</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Title 1</strong>28pt / Regular</div>
-          <div class="type-sample" style="font:400 28px/1.143 var(--font-cn-display)">页面主标题</div>
-          <div class="type-token">title-1</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Title 2</strong>22pt / Regular</div>
-          <div class="type-sample" style="font:400 22px/1.18 var(--font-cn-display)">区块标题</div>
-          <div class="type-token">title-2</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Title 3</strong>20pt / Regular</div>
-          <div class="type-sample" style="font:400 20px/1.2 var(--font-cn-display)">卡片标题</div>
-          <div class="type-token">title-3</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Headline</strong>17pt / Semibold</div>
-          <div class="type-sample" style="font:600 17px/1.471 var(--font-cn)">强调正文、列表标题</div>
-          <div class="type-token">headline</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Body</strong>17pt / Regular</div>
-          <div class="type-sample" style="font:400 17px/1.471 var(--font-cn)">标准正文内容，用于主体阅读</div>
-          <div class="type-token">body</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Callout</strong>16pt / Regular</div>
-          <div class="type-sample" style="font:400 16px/1.5 var(--font-cn)">次级正文、说明文字</div>
-          <div class="type-token">callout</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Subheadline</strong>15pt / Regular</div>
-          <div class="type-sample" style="font:400 15px/1.467 var(--font-cn)">副标题、简介</div>
-          <div class="type-token">subheadline</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Footnote</strong>13pt / Regular</div>
-          <div class="type-sample" style="font:400 13px/1.385 var(--font-cn)">注释、辅助说明</div>
-          <div class="type-token">footnote</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Caption 1</strong>12pt / Regular</div>
-          <div class="type-sample" style="font:400 12px/1.333 var(--font-cn)">标签文字、时间戳</div>
-          <div class="type-token">caption-1</div>
-        </div>
-        <div class="type-specimen">
-          <div class="type-meta"><strong>Caption 2</strong>11pt / Regular</div>
-          <div class="type-sample" style="font:400 11px/1.273 var(--font-cn)">极小辅助文字</div>
-          <div class="type-token">caption-2</div>
-        </div>
-      </div>
-
-      <!-- Font Weight -->
-      <h3 style="font:600 28px/1.143 var(--font-cn-display);text-align:center;margin:48px 0 24px">Font Weight 字重</h3>
-      <div style="background:var(--canvas);border-radius:18px;padding:24px 32px">
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
-          <div class="type-meta"><strong>Ultralight</strong>100</div>
-          <div class="type-sample" style="font:100 28px/1.4 var(--font-cn-display)">装饰性大字轻盈感</div>
-          <div class="type-token">font-weight/ultralight</div>
-        </div>
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
-          <div class="type-meta"><strong>Thin</strong>200</div>
-          <div class="type-sample" style="font:200 28px/1.4 var(--font-cn-display)">大标题轻量化</div>
-          <div class="type-token">font-weight/thin</div>
-        </div>
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
-          <div class="type-meta"><strong>Light</strong>300</div>
-          <div class="type-sample" style="font:300 28px/1.4 var(--font-cn-display)">雅致标题风格</div>
-          <div class="type-token">font-weight/light</div>
-        </div>
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
-          <div class="type-meta"><strong>Regular</strong>400</div>
-          <div class="type-sample" style="font:400 28px/1.4 var(--font-cn)">正文标准字重</div>
-          <div class="type-token">font-weight/regular</div>
-        </div>
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
-          <div class="type-meta"><strong>Medium</strong>500</div>
-          <div class="type-sample" style="font:500 28px/1.4 var(--font-cn)">强调正文、按钮</div>
-          <div class="type-token">font-weight/medium</div>
-        </div>
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
-          <div class="type-meta"><strong>Semibold</strong>600</div>
-          <div class="type-sample" style="font:600 28px/1.4 var(--font-cn)">标题、强调标签</div>
-          <div class="type-token">font-weight/semibold</div>
-        </div>
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
-          <div class="type-meta"><strong>Bold</strong>700</div>
-          <div class="type-sample" style="font:700 28px/1.4 var(--font-cn)">重要标题、数字</div>
-          <div class="type-token">font-weight/bold</div>
-        </div>
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px">
-          <div class="type-meta"><strong>Heavy</strong>800</div>
-          <div class="type-sample" style="font:800 28px/1.4 var(--font-cn)">运营大标题</div>
-          <div class="type-token">font-weight/heavy</div>
-        </div>
-        <div class="type-specimen" style="grid-template-columns:120px 1fr 140px;border-bottom:none">
-          <div class="type-meta"><strong>Black</strong>900</div>
-          <div class="type-sample" style="font:900 28px/1.4 var(--font-cn)">极端强调</div>
-          <div class="type-token">font-weight/black</div>
-        </div>
-      </div>
-
-      <!-- Leading -->
-      <h3 style="font:600 28px/1.143 var(--font-cn-display);text-align:center;margin:48px 0 24px">Leading 行高</h3>
-      <div class="token-grid token-grid--3" style="max-width:1024px;margin:0 auto;padding:0 20px">
-        <div class="bg-demo" style="background:var(--canvas);min-height:160px;border:1px solid rgba(0,0,0,.08)">
-          <div style="font:400 16px/1.2 var(--font-cn);color:var(--text-primary)">紧凑行高，适合标题和短文本展示，视觉更集中。</div>
-          <div class="bg-demo-name" style="margin-top:16px">Tight</div>
-          <div class="bg-demo-token">leading/tight</div>
-        </div>
-        <div class="bg-demo" style="background:var(--canvas);min-height:160px;border:1px solid rgba(0,0,0,.08)">
-          <div style="font:400 16px/1.5 var(--font-cn);color:var(--text-primary)">标准行高，正文默认行高，阅读舒适度最佳。</div>
-          <div class="bg-demo-name" style="margin-top:16px">Normal</div>
-          <div class="bg-demo-token">leading/normal</div>
-        </div>
-        <div class="bg-demo" style="background:var(--canvas);min-height:160px;border:1px solid rgba(0,0,0,.08)">
-          <div style="font:400 16px/1.8 var(--font-cn);color:var(--text-primary)">宽松行高，长文本阅读、描述段落使用，减少视觉压迫。</div>
-          <div class="bg-demo-name" style="margin-top:16px">Loose</div>
-          <div class="bg-demo-token">leading/loose</div>
-        </div>
-      </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">Phase 2 · Q3</div>
+      <div class="timeline-title">资产平台化</div>
+      <div class="timeline-desc">组件资产整理、AI 代码化、交付质量校验、动态下发与业务复用，构建标准化资产生产链路。</div>
     </div>
-  </section>
-</div>
-
-<!-- ══════════════════════════════════════════ -->
-<!-- ── Spacing Tokens ── -->
-<!-- ══════════════════════════════════════════ -->
-<div id="spacing">
-  <section class="section">
-    <h2 class="section-title">Spacing 间距系统</h2>
-    <p class="section-subtitle">从极小到特大的 8 级标准间距</p>
-    <div style="background:var(--surface-soft);border-radius:18px;padding:24px 32px">
-      <div class="size-row">
-        <div class="size-value">2px</div>
-        <div class="size-bar" style="width:2px"></div>
-        <div class="size-label">spacing/xxs</div>
-        <div class="size-desc">图标与文字微间距</div>
-      </div>
-      <div class="size-row">
-        <div class="size-value">4px</div>
-        <div class="size-bar" style="width:4px"></div>
-        <div class="size-label">spacing/xs</div>
-        <div class="size-desc">标签内间距、紧凑元素</div>
-      </div>
-      <div class="size-row">
-        <div class="size-value">8px</div>
-        <div class="size-bar" style="width:8px"></div>
-        <div class="size-label">spacing/s</div>
-        <div class="size-desc">卡片内元素间距</div>
-      </div>
-      <div class="size-row">
-        <div class="size-value">12px</div>
-        <div class="size-bar" style="width:12px"></div>
-        <div class="size-label">spacing/m</div>
-        <div class="size-desc">模块内标准间距</div>
-      </div>
-      <div class="size-row">
-        <div class="size-value">16px</div>
-        <div class="size-bar" style="width:16px"></div>
-        <div class="size-label">spacing/l</div>
-        <div class="size-desc">卡片内边距、模块间距</div>
-      </div>
-      <div class="size-row">
-        <div class="size-value">20px</div>
-        <div class="size-bar" style="width:20px"></div>
-        <div class="size-label">spacing/xl</div>
-        <div class="size-desc">大模块间距</div>
-      </div>
-      <div class="size-row">
-        <div class="size-value">24px</div>
-        <div class="size-bar" style="width:24px"></div>
-        <div class="size-label">spacing/xxl</div>
-        <div class="size-desc">页面区块间距</div>
-      </div>
-      <div class="size-row">
-        <div class="size-value">32px</div>
-        <div class="size-bar" style="width:32px"></div>
-        <div class="size-label">spacing/3xl</div>
-        <div class="size-desc">页面大区块分隔</div>
-      </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">Phase 3 · Q4</div>
+      <div class="timeline-title">H5 交互平台</div>
+      <div class="timeline-desc">从"看静态稿"升级为"看真实页面"，AI 输出高保真可交互产物，设计师终审校验落地质量。</div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<!-- ══════════════════════════════════════════ -->
-<!-- ── Radius Tokens ── -->
-<!-- ══════════════════════════════════════════ -->
-<div id="radius">
-  <section class="section--full" style="background:var(--surface-soft);padding:48px 20px 56px">
-    <div style="max-width:1024px;margin:0 auto">
-      <h2 class="section-title">Radius 圆角</h2>
-      <p class="section-subtitle">从底部弹窗到胶囊按钮的 8 级圆角</p>
-      <div class="radius-grid">
-        <div class="radius-item">
-          <div class="radius-box" style="border-radius:14px"></div>
-          <div class="radius-label">Sheet</div>
-          <div class="radius-token">radius/sheet · 14px</div>
-        </div>
-        <div class="radius-item">
-          <div class="radius-box" style="border-radius:14px"></div>
-          <div class="radius-label">Modal</div>
-          <div class="radius-token">radius/modal · 14px</div>
-        </div>
-        <div class="radius-item">
-          <div class="radius-box" style="border-radius:12px"></div>
-          <div class="radius-label">Menu</div>
-          <div class="radius-token">radius/menu · 12px</div>
-        </div>
-        <div class="radius-item">
-          <div class="radius-box" style="border-radius:10px"></div>
-          <div class="radius-label">Card</div>
-          <div class="radius-token">radius/card · 10-12px</div>
-        </div>
-        <div class="radius-item">
-          <div class="radius-box" style="border-radius:8px"></div>
-          <div class="radius-label">Button</div>
-          <div class="radius-token">radius/button · 8px</div>
-        </div>
-        <div class="radius-item">
-          <div class="radius-box" style="border-radius:8px"></div>
-          <div class="radius-label">Input</div>
-          <div class="radius-token">radius/input · 8px</div>
-        </div>
-        <div class="radius-item">
-          <div class="radius-box" style="border-radius:50%"></div>
-          <div class="radius-label">Avatar</div>
-          <div class="radius-token">radius/avatar · 圆形</div>
-        </div>
-        <div class="radius-item">
-          <div class="radius-box" style="border-radius:9999px"></div>
-          <div class="radius-label">Full 胶囊</div>
-          <div class="radius-token">radius/full · 9999px</div>
-        </div>
-      </div>
+<!-- ── Features ── -->
+<section class="section" id="features">
+  <h2 class="section-title">核心能力</h2>
+  <p class="section-subtitle">围绕"资产 → 生成 → 校验 → 下发"构建全链路</p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">01</div>
+      <div class="feature-title">设计组件资产整理</div>
+      <div class="feature-desc">统一收集、结构化内容组件资产，沉淀原子 / 分子 / 组件三级体系，覆盖通用组件与业务组件。</div>
     </div>
-  </section>
-</div>
-
-<!-- ══════════════════════════════════════════ -->
-<!-- ── Architecture ── -->
-<!-- ══════════════════════════════════════════ -->
-<div id="architecture">
-  <section class="section">
-    <h2 class="section-title">变量分层架构</h2>
-    <p class="section-subtitle">页面元素只引用语义层，基础色板变化时全局自动同步</p>
-    <div class="arch-diagram">
-      <div class="arch-layer">
-        <div class="arch-layer-title">语义层（页面直接引用）</div>
-        <div class="arch-layer-desc">Backgrounds / Labels / Fills / Separators / Overlays / Misc</div>
-      </div>
-      <div class="arch-arrow">&#8595; 引用 &#8595;</div>
-      <div class="arch-layer">
-        <div class="arch-layer-title">基础色板层（被语义层引用）</div>
-        <div class="arch-layer-desc">Accents（12 彩色）/ Grays（8 灰度）</div>
-      </div>
-      <div class="arch-arrow">&#8595; 并行 &#8595;</div>
-      <div class="arch-layer">
-        <div class="arch-layer-title">尺寸排版层（独立并行）</div>
-        <div class="arch-layer-desc">Radius / Spacing / FontSize / FontWeight / Leading</div>
-      </div>
+    <div class="feature-card">
+      <div class="feature-icon">02</div>
+      <div class="feature-title">AI Native 代码化</div>
+      <div class="feature-desc">将 Spec、Guideline、Token 转化为 AI 可读取的组件，生成 HTML / JSON / XML / Kotlin Compose 多端产物。</div>
     </div>
-  </section>
-</div>
+    <div class="feature-card">
+      <div class="feature-icon">03</div>
+      <div class="feature-title">交付质量可校验</div>
+      <div class="feature-desc">通过 HTML 预览、Token 校验、还原度走查，把人工验收升级为可检查、可对比、可追溯的流程。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">04</div>
+      <div class="feature-title">动态下发与复用</div>
+      <div class="feature-desc">打通组件资产到浏览器动态下发链路，支持快速实验、跨业务复用和数据驱动迭代。</div>
+    </div>
+  </div>
+</section>
 
+<!-- ── Scope ── -->
+<section class="section--dark">
+  <h2 class="section-title" style="color:var(--text-inverse)">涉及范围</h2>
+  <p class="section-subtitle" style="color:var(--text-inverse-secondary)">覆盖双端核心业务场景</p>
+  <div class="tiles" style="padding:0;gap:12px;max-width:1024px">
+    <div class="tile tile--dark" style="background:var(--dark-surface-tertiary);padding:40px 20px">
+      <h2 class="tile-title" style="font-size:32px">浏览器</h2>
+      <p class="tile-subtitle">信息流 · 搜索页面</p>
+    </div>
+    <div class="tile tile--dark" style="background:var(--dark-surface-tertiary);padding:40px 20px">
+      <h2 class="tile-title" style="font-size:32px">内容中心</h2>
+      <p class="tile-subtitle">全页面覆盖</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="hero" style="padding:64px 0">
+  <div class="hero-content">
+    <h2 class="hero-title" style="font-size:40px">平台搭建后辐射全搜业务</h2>
+    <p class="hero-subtitle" style="font-size:21px">从浏览器、内容中心出发，逐步覆盖更多业务线。</p>
+    <div class="hero-cta">
+      <a href="#" class="btn btn--primary btn--lg">开始使用</a>
+      <a href="#" class="btn btn--secondary btn--lg">查看文档</a>
+    </div>
+  </div>
+</section>
 
 <!-- ── Footer ── -->
 <footer class="footer">
-  <p>iOS Design Token 体系 · 基于苹果原生语义化 Token 范式 · 支持浅色 / 深色双模式</p>
+  <p>双端设计 AI 工程化专项 · 设计资产标准化 → AI 生成 → 动态下发</p>
 </footer>
 
 </body>
